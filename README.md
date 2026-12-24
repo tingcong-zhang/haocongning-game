@@ -2,7 +2,7 @@
 
 一款可离线使用的中文视频标注训练工具。学员可以逐段回放案例、练习撰写视频描述，导师可以在作业上标记错误、导出 Word 批注，再对照修改稿复盘。
 
-[下载离线版 HTML](https://github.com/ztc15668193812-jpg/haocongning-game/releases/latest/download/haocongning-game.html) · [下载教学演示 MP4（2 分 46 秒）](https://github.com/ztc15668193812-jpg/haocongning-game/releases/download/v2.0.0/tutorial.mp4) · [全部版本](https://github.com/ztc15668193812-jpg/haocongning-game/releases)
+[下载离线版 HTML](https://github.com/tingcong-zhang/haocongning-game/releases/latest/download/haocongning-game.html) · [下载教学演示 MP4（2 分 46 秒）](https://github.com/tingcong-zhang/haocongning-game/releases/download/v2.0.0/tutorial.mp4) · [全部版本](https://github.com/tingcong-zhang/haocongning-game/releases)
 
 ![山径版训练首页，含游戏规则、葵花宝典、开始闯关和大师的看板](docs/home.png)
 
