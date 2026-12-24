@@ -1,0 +1,55 @@
+/* 大师的看板 · 分区布局 */
+#master .mb-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+#master .mb-actions button {background:#fff;line-height:1.5;padding:7px 13px}
+#master .mb-actions button:hover {background:#e6f1ff}
+#master .mb-actions .mb-add {background:var(--blue);color:white;border-color:var(--blue)}
+#master .mb-actions .mb-add:hover {filter:brightness(.92)}
+#master #studio-tools {margin-left:auto}
+#master #studio-tools:not([hidden]) + .mb-actions {margin-left:0}
+#master .mb-tip {color:#536e89;font-size:13px}
+#master .mb-board {display:block;position:relative;flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aec6df transparent;isolation:isolate}
+#master .mb-board>.m-panel {position:absolute;min-height:0;box-sizing:border-box;height:auto;overflow:auto;scrollbar-width:thin;grid-area:auto}
+#master .mb-board>.m-panel .m-scroll {min-height:58px}
+#master .mb-board .m-head {cursor:grab;gap:8px;min-height:54px;padding:10px 13px;user-select:none;touch-action:none}
+#master .mb-board .m-head h2 {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:calc(100% - 80px);font-size:17px}
+#master .mb-board .m-head button {cursor:pointer;touch-action:manipulation}
+#master .mb-board .m-head .m-button {padding:5px 9px}
+#master .mb-grab {width:14px;height:22px;flex:none;display:inline-block;background:radial-gradient(circle,#88a7c7 1.6px,transparent 1.8px) center/7px 7px;cursor:grab}
+#master .m-head:hover .mb-grab {background-image:radial-gradient(circle,var(--blue) 1.6px,transparent 1.8px)}
+#master .mb-divider {position:absolute;cursor:col-resize;touch-action:none;user-select:none;z-index:3;border-radius:5px;outline-offset:-2px}
+#master .mb-divider:before,#master .mb-divider:after {position:absolute;content:"";border-radius:9px;inset:0;pointer-events:none;margin:auto}
+#master .mb-divider:before {width:2px;height:100%}
+#master .mb-divider:after {width:4px;height:min(42px,60%);background:#afc6dc}
+#master .mb-divider.mb-y {cursor:row-resize}
+#master .mb-divider.mb-y:before {width:100%;height:2px}
+#master .mb-divider.mb-y:after {width:min(42px,60%);height:4px}
+#master .mb-divider:is(:hover,:focus-visible,.mb-moving):before {background:#8bbdff}
+#master .mb-divider:is(:hover,:focus-visible,.mb-moving):after {background:var(--blue)}
+#master .mb-board .mb-record {position:relative;flex:0 0 10px;width:100%;border-top:1px solid #dbe7f2}
+#master #feedback-notes {border-top:none;padding-top:6px}
+#master #mv-dock {overflow:auto;min-height:140px;scrollbar-width:thin}
+#master #mv-dock .video-frame {height:auto;flex:1 0 140px}
+#master .mb-outline {position:absolute;border:2px solid #1674df;background:#1876df21;display:grid;place-items:center;z-index:9;pointer-events:none;border-radius:12px}
+#master .mb-outline span {color:white;background:#135aaf;font-size:14px;padding:6px 13px;border-radius:8px;text-align:center}
+#master .mb-source {opacity:.55}
+#master .mb-note {font:inherit;line-height:1.85;flex:1;min-height:85px;resize:none;width:100%;border:0;padding:14px 17px;outline-offset:-3px;background:white;color:inherit}
+#master .mb-note:focus {outline:2px solid #93c3ff}
+#master .mb-board .m-head .mb-delete,.mb-dialog .mb-delete {color:#b23743}
+#master .mb-corner {position:absolute;z-index:2;touch-action:none;cursor:nwse-resize;width:17px;height:17px;background:linear-gradient(135deg,transparent 40%,#89a6c4 42% 48%,transparent 50% 59%,#89a6c4 61% 68%,transparent 70%);border-radius:0 0 9px 0}
+#master .mb-corner:hover {background-color:#d3ebff}
+#master .mb-empty {padding:40px 15px;text-align:center;color:#536e89;background:#fff;border:1px dashed #b6cde5;border-radius:12px}
+.mb-dialog .mb-line {display:flex;align-items:center;gap:12px;border-bottom:1px solid #e5edf6;padding:10px 0;font-size:14px}
+.mb-dialog .mb-line span {flex:1;overflow-wrap:anywhere}
+.mb-dialog .mb-line button,.mb-dialog .mb-reset {font-size:14px;color:var(--blue)}
+.mb-dialog .mb-line button:hover,.mb-dialog .mb-reset:hover {text-decoration:underline}
+.mb-dialog .mb-desc {font-size:14px;line-height:1.7;color:#506782;margin:12px 0;overflow-wrap:anywhere}
+.mb-dialog .mb-reset {margin-right:auto}
+.mb-dialog .primary.mb-danger {background:#b23743}
+#mb-warning {position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#712634;color:white;border-radius:8px;padding:8px 16px;z-index:1000}
+#master .mb-board .mb-small .m-head {gap:5px;padding:8px}
+#master .mb-board .mb-small .m-head h2 {font-size:16px}
+#master .mb-board .mb-small .m-head button {padding:4px;font-size:13px}
+@media(max-width:1120px){#master .mb-tip {display:none}}
+@media(max-width:939px){#master {height:calc(100dvh - var(--nav) - 1px);min-height:630px}#master .mb-actions {gap:6px}}
+@media(max-width:700px){#master .master-bar {justify-content:flex-start}#master .mb-actions {margin:0}#master .mb-actions button {padding:6px 9px}#master #studio-tools {margin:0;order:3}#master .mb-board {overscroll-behavior:auto}#master .mb-board .m-head {touch-action:pan-y}#master .mb-board .mb-grab {touch-action:none}}
+

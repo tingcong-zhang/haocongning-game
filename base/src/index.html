@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>豪聪宁小游戏 1.0</title>
+    <!-- STYLES -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <h1>豪聪宁小游戏<small class="version">1.0</small></h1>
+        <nav class="tabs" id="tabs" aria-label="学习内容"></nav>
+        <div id="outline-actions" hidden="">
+          <span id="save-note">修改自动保存在本机</span
+          ><button
+            id="export-outline"
+            data-task="download"
+            title="导出包含当前规则和已收录案例的独立 HTML 文件"
+          ></button>
+        </div>
+        <div id="choose" role="group" aria-label="切换案例"></div>
+      </div>
+    </header>
+    <main id="outline" aria-label="游戏规则" hidden="">
+      <nav id="outline-left" aria-label="书写架构">
+        <div class="o-index">
+          <h2>书写架构</h2>
+          <button id="global-errors" data-task="global">全局错误点</button
+          ><button id="fold-all" data-task="all">全部收起</button>
+        </div>
+        <div id="outline-map"></div>
+        <button id="add-group" data-task="group"></button>
+      </nav>
+      <article id="lesson" aria-label="字段讲解"></article>
+    </main>
+    <!-- RULES -->
+    <div id="arena" hidden="">
+      <div id="sp1" class="split" title="拖动调整书写架构宽度"></div>
+      <div id="sp2" class="split" title="拖动调整视频宽度"></div>
+      <section class="practice-stage">
+        <div class="practice-head">
+          <h2>视频</h2>
+          <button id="pip-open" class="plain-action" title="画中画：带播放器与可调时间轴">画中画</button
+          ><button id="choose-video" class="plain-action">导入视频</button
+          ><input id="video-input" type="file" accept="video/*,.mkv,.m4v" hidden="" />
+        </div>
+        <div class="video-frame" id="video-drop">
+          <video id="practice-video" playsinline="" controls="" hidden=""></video>
+          <p id="pip-note" hidden="">视频正在画中画里播放，点画中画的「还原」放回这里。</p>
+          <button id="video-empty">
+            <svg
+              viewBox="0 0 64 56"
+              width="56"
+              height="50"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect x="4" y="6" width="56" height="44" rx="6"></rect>
+              <path d="M26 19 41 28 26 37Z" fill="currentColor"></path>
+              <path d="M12 6v44M52 6v44M4 16h8M4 28h8M4 40h8M52 16h8M52 28h8M52 40h8"></path>
+            </svg>
+            <b>选择视频或拖到这里</b><span>支持浏览器可播放的本地视频</span>
+          </button>
+        </div>
+        <div class="video-meta" hidden="">
+          <span id="video-name"></span><button id="download-video" class="plain-action">导出视频</button>
+        </div>
+        <div id="frame-info" hidden="">
+          <span id="frame-clock"></span><span id="frame-rate"></span
+          ><label hidden=""
+            >帧率 <input type="number" id="manual-rate" value="30" min="1" max="240" step="any"
+          /></label>
+        </div>
+        <div id="video-timer" hidden="">
+          <div class="vt-clock">
+            <span class="vt-now" id="vt-now">0:00.0</span><span class="vt-dur" id="vt-dur">/ 0:00.0</span
+            ><span class="vt-rate" id="vt-rate">1×</span
+            ><button type="button" id="vt-mute" title="静音（M）">🔊</button
+            ><button type="button" id="vt-fs" title="全屏（F）">⛶</button
+            ><button
+              type="button"
+              class="vt-fold"
+              id="vt-fold"
+              title="收起 / 展开计时条"
+              aria-expanded="true"
+            >
+              ⌃
+            </button>
+          </div>
+          <div class="vt-body">
+            <div class="vt-stage">
+              <canvas id="vt-canvas" tabindex="0" aria-label="精确时间轴：拖动定位，滚轮缩放"></canvas>
+              <div class="vt-tip" id="vt-tip" hidden=""></div>
+            </div>
+            <div class="vt-over" id="vt-over" hidden="">
+              <div class="vt-win" id="vt-win"></div>
+              <div class="vt-ph" id="vt-ph"></div>
+            </div>
+            <div class="vt-row">
+              <button type="button" class="vt-step" data-tstep="-1" title="后退 1 秒（Shift + ←）">
+                −1s
+              </button>
+              <button type="button" class="vt-step" data-tstep="-0.1" title="后退 0.1 秒（←）">−0.1s</button>
+              <button type="button" class="vt-play" id="vt-play" title="播放 / 暂停（空格）">▶</button>
+              <button type="button" class="vt-step" data-tstep="0.1" title="前进 0.1 秒（→）">+0.1s</button>
+              <button type="button" class="vt-step" data-tstep="1" title="前进 1 秒（Shift + →）">+1s</button>
+              <select id="vt-speed" title="播放速度（↑ / ↓ 切换）" aria-label="播放速度"></select>
+            </div>
+            <div class="vt-row">
+              <form class="vt-jump" id="vt-jump">
+                <input id="vt-jump-input" placeholder="3.7 / 1:03.7" aria-label="跳转到指定时间" /><button
+                  type="submit"
+                >
+                  跳转
+                </button>
+              </form>
+              <div class="vt-view">
+                <span id="vt-view-label">全长</span>
+                <button type="button" id="vt-out" title="缩小（-）">－</button>
+                <button type="button" id="vt-in" title="放大（+）">＋</button>
+                <button type="button" id="vt-fit" title="显示全长（0）">全长</button>
+                <label title="播放时视图自动跟随播放头"
+                  ><input type="checkbox" id="vt-follow" checked="" />跟随</label
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="stamp-row" hidden="">
+          <button type="button" id="stamp">插入时间</button
+          ><span id="stamp-hint">把时间轴当前秒数写到光标处</span>
+        </div>
+        <div id="shot-stamps" hidden="">
+          <div class="shot-head"><b>分镜时间戳</b><small>自动取自「完整描述」 · 点一下播放这一段</small></div>
+          <div id="shot-list"></div>
+        </div>
+        <p id="video-error" role="alert"></p>
+        <div id="subject-dock">
+          <div><b>快捷插入</b><small>单击插入 · 双击备注</small></div>
+          <div id="subjects"></div>
+        </div>
+      </section>
+      <section id="workbook">
+        <div class="practice-head">
+          <h2>标注作业</h2>
+          <button id="load-word" class="plain-action">导入 Word</button
+          ><input type="file" id="word-input" hidden="" accept=".docx,.doc" /><button id="export-word">
+            导出 Word
+          </button>
+        </div>
+        <div id="ink-tools">
+          <span>选字染色</span>
+          <div id="swatches"></div>
+          <button id="unpaint">恢复自动色</button
+          ><button id="brush" aria-pressed="false">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="m5 15 12-12 4 4-12 12H5zm9-9 4 4M3 21h18"></path></svg
+            >错误标记</button
+          ><button id="all-reviews" hidden=""></button>
+        </div>
+        <div id="brush-tip" hidden="">拖选作业文字，选择错误点或新增批注。按 Esc 退出。</div>
+        <div id="paper"></div>
+        <div class="work-foot">
+          <button id="report">导出错误报告</button><span id="draft-state" role="status"></span
+          ><button id="reset-work">新建作业</button>
+        </div>
+      </section>
+    </div>
+    <section id="pip" hidden="" aria-label="画中画">
+      <div class="pip-head"><b>画中画 · 可调时间轴</b><button type="button" id="pip-close">还原</button></div>
+      <div id="pip-body">
+        <div class="pip-split" id="pip-split" title="拖动调整视频与计时条的高度 · 双击复位"></div>
+      </div>
+    </section>
+    <dialog id="access-dialog" class="small-dialog">
+      <form id="admin-form">
+        <h2>进入创世神模式</h2>
+        <p>此模式可编辑本机教材。修改后可导出新的 HTML 文件，原文件会保留。</p>
+        <footer>
+          <button type="button" data-dismiss="">取消</button><button class="primary">进入</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="note-dialog" class="small-dialog">
+      <form id="note-form">
+        <h2>修改备注</h2>
+        <label
+          >备注仅在快捷插入区显示<input id="subject-note" autocomplete="off" placeholder="例如：拿硬币的手"
+        /></label>
+        <footer>
+          <button type="button" data-dismiss="">取消</button><button class="primary">保存备注</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="review-dialog" class="small-dialog" aria-label="错误标记"></dialog>
+    <dialog id="global-dialog" class="small-dialog" aria-label="全局错误点"></dialog>
+    <div id="completions" hidden=""></div>
+    <div id="master" hidden="">
+      <div class="master-bar">
+        <div class="master-switch">
+          <button id="feedback-tab" aria-pressed="true">徒弟的反馈</button
+          ><button id="analysis-tab" aria-pressed="false">案例拆解</button>
+        </div>
+
+        <div id="studio-tools" hidden="">
+          <span id="studio-status" role="status"></span><button id="fresh-study">新建拆解</button
+          ><button id="publish-study" class="m-primary">收录到葵花宝典</button>
+        </div>
+      </div>
+      <div id="feedback">
+        <section class="m-panel">
+          <div class="m-head">
+            <h2>视频</h2>
+            <button class="m-button" id="mv-pip" title="画中画：带播放器与可调时间轴">画中画</button
+            ><button class="m-button" id="mv-import">导入视频</button>
+          </div>
+          <div class="mv-screen" id="mv-dock"></div>
+        </section>
+        <section class="m-panel">
+          <div class="m-head">
+            <h2>标注作业</h2>
+            <button class="m-button" id="hw-export">导出批注</button
+            ><button class="m-button" id="hw-reload">刷新</button>
+          </div>
+          <div class="m-scroll manuscript" id="a-copy"></div>
+          <p class="m-hint">拖选文字即可打错误点</p>
+        </section>
+        <section class="m-panel">
+          <div class="m-head">
+            <h2>B · 原点评稿</h2>
+            <button class="m-button" id="import-b">导入 B 文档</button>
+          </div>
+          <div id="b-filename" class="m-file" hidden=""></div>
+          <div class="m-scroll manuscript" id="b-copy"></div>
+        </section>
+        <section class="m-panel">
+          <div class="m-head">
+            <h2>书写架构</h2>
+            <button id="show-notes">全部批注</button>
+          </div>
+          <div class="m-scroll" id="feedback-tree"></div>
+          <div id="feedback-notes" class="m-scroll"></div>
+        </section>
+      </div>
+      <div id="studio" hidden=""></div>
+    </div>
+    <div id="published" hidden=""></div>
+    <dialog id="study-dialog" class="small-dialog"></dialog>
+    <template id="study-layout">
+      <section class="m-panel playback">
+        <div class="m-head">
+          <h2>视频分段</h2>
+          <button class="m-button edit-study" data-pick-video="">导入视频</button>
+        </div>
+        <div class="study-screen">
+          <video controls="" playsinline="" hidden=""></video
+          ><button class="drop-video edit-study" data-pick-video="">选择视频或拖到这里</button>
+        </div>
+        <div class="clip-bar">
+          <b>分段回放</b><button data-full="">播放全片</button
+          ><button class="edit-study" data-add-clip="">＋ 分段</button>
+        </div>
+        <div class="m-scroll clip-list"></div>
+      </section>
+      <section class="m-panel">
+        <div class="m-head">
+          <h2>书写架构</h2>
+          <button data-open-all="">全部展开</button>
+        </div>
+        <div class="study-check"></div>
+        <div class="m-scroll study-map"></div>
+      </section>
+      <section class="m-panel">
+        <div class="m-head">
+          <h2>标注原文</h2>
+          <button data-copy-study="">复制原文</button
+          ><button class="m-button edit-study" data-pick-doc="">导入文档</button>
+        </div>
+        <div class="m-file study-filename" hidden=""></div>
+        <div class="m-scroll manuscript study-raw"></div>
+      </section>
+    </template>
+
+    <main id="cases">
+      <div class="view">
+        <div class="stage" id="stage">
+          <video id="movie" playsinline="" preload="auto" aria-label="完整视频"></video
+          ><button class="toggleCrop" hidden="" data-go="crop">显示原画幅</button>
+        </div>
+        <div class="ctrl">
+          <button data-go="play" id="play" aria-label="播放或暂停">▶</button><time id="clock"></time
+          ><input id="seek" aria-label="视频进度" type="range" min="0" value="0" step="0.01" /><select
+            aria-label="播放速度"
+            id="speed"
+          >
+            <option value=".25">0.25×</option>
+            <option value=".5">0.5×</option>
+            <option value=".75">0.75×</option>
+            <option value="1" selected="">1×</option></select
+          ><button id="audio" data-go="mute">静音</button
+          ><button data-go="full" title="全屏播放" aria-label="全屏播放">⛶</button>
+        </div>
+        <div class="tools">
+          <span>按原稿分段，点击回放并查看写法</span><button data-go="all">播放全片</button>
+        </div>
+        <div class="cuts" id="cuts"></div>
+      </div>
+      <nav id="directory" aria-label="案例书写架构"></nav>
+      <article tabindex="-1" class="right" id="content"></article>
+    </main>
+    <dialog id="pop" aria-labelledby="popTitle">
+      <div class="hrow">
+        <h2 id="popTitle"></h2>
+        <button class="close" data-go="close">关闭　×</button>
+      </div>
+      <div id="popBody"></div>
+    </dialog>
+    <!-- SCRIPTS -->
+  </body>
+</html>

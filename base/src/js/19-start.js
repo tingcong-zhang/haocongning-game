@@ -1,0 +1,2 @@
+setupBar();
+init(0);

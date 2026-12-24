@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>豪聪宁小游戏 2.0 · 山径版</title><style>@@style</style></head>
+<body>
+@@icons
+<header><div class="wrap bar">
+<button class="brand" data-screen="home">~logo豪聪宁</button>
+<nav aria-label="学习导航"><button data-screen="home" class="current">总览</button><button data-info="rules">游戏规则</button><button data-info="library">葵花宝典</button><button data-screen="work">开始闯关</button><button data-info="review">大师看板</button></nav>
+<div class="tools"><button class="help" aria-label="使用帮助" data-info="help">~help</button><button class="profile" data-info="profile" aria-label="训练学员，查看成长档案"><span>学</span>训练学员</button></div>
+</div></header>
+<main id="home-screen">
+<section class="hero">
+@@art
+<div class="wrap intro"><div class="kicker">~mount 第 01 阶段 <i></i> 规范入门</div>
+<h1>每一次标注，<br>都是一次<span>进阶<svg viewBox="0 0 146 20" preserveAspectRatio="none" aria-hidden="true"><path d="M1 14Q56 -4 144 3L138 8 145 13Q78 7 3 20Z" fill="#cde92c"/></svg></span>。</h1>
+<p>读懂规则，拆解案例，在实战中练习视频描述。</p>
+<div class="resume"><button class="primary" data-screen="work">~play 继续训练</button><button class="lesson" data-info="task"><b>金属热胀冷缩实验 ~chev</b><small>视频描述基础训练 <i></i> 14 秒</small></button></div>
+</div></section>
+<section class="wrap path">
+<div class="row"><h2>学习路线</h2><button class="progress" data-info="profile">学习进度 <span></span><b>68%</b></button></div>
+<div class="route">
+<svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path stroke="#b1c9f3" fill="none" stroke-width="2.3" stroke-dasharray="5 8" stroke-linecap="round" d="M210 65C290 70 307 25 390 32M510 32C587 26 601 72 690 65M810 65C899 65 901 25 990 32"/><path fill="#90b3ee" d="M292 43L307 45 296 55ZM595 39L607 49 591 51ZM893 41L909 43 897 53Z"/></svg>
+<button data-info="rules"><span class="node">~book<em>~check</em></span><strong>游戏规则</strong><small>熟悉字段与书写规范</small></button>
+<button data-info="library"><span class="node">~movie<em>~check</em></span><strong>葵花宝典</strong><small>对照范文，逐段拆解</small></button>
+<button class="active" data-screen="work"><span class="node">~flag</span><strong>开始闯关 ~arrow</strong><small>观看视频，完成标注</small></button>
+<button data-info="review"><span class="node">~badge</span><strong>大师看板</strong><small>查看批注，修正作业</small></button></div>
+</section>
+<section class="wrap recent"><h2>最近学习</h2><div class="history">
+<button data-screen="work"><img alt="" src="@@poster"><span><b>金属热胀冷缩实验</b><small>主体与场景 · 完整描述</small></span>~chev</button>
+<button data-info="review"><span class="reviewIcon">~badge</span><span><b>批注与修正</b><small>大师看板 · 查看本机记录</small></span>~chev</button>
+</div></section>
+</main>
+<main id="work-screen" hidden class="wrap">
+<div class="worktop"><div><button data-screen="home">~arrow 返回总览</button><span>视频描述基础训练</span><h1>金属热胀冷缩实验</h1></div>
+<div class="actions"><button data-word="导入 Word">导入 Word</button><button class="primary" data-submit>提交作业 ~arrow</button></div></div>
+<div class="desk"><section class="player">
+<div class="film"><video id="video" preload="auto" playsinline poster="@@poster" src="data:video/mp4;base64,@@video"></video>
+<div class="transport">
+<button id="playBtn" aria-label="播放">~play</button><output id="timeNow">00:03.0</output><input type="range" id="seek" min="0" max="14" step=".1" value="3" aria-label="视频进度"><span>00:14.0</span><button id="rate">1.0×</button><button aria-label="全屏播放" id="expand">~expand</button></div></div>
+<div class="timeline"><div class="row"><h2>精确时间轴</h2><div><button data-skip="-.1">−0.1 秒</button><button data-skip=".1">+0.1 秒</button></div></div>
+<div class="segments"><button data-time="0">准备</button><button data-time="2.5">加热硬币</button><button data-time="6.9">冷却</button><button data-time="8.7">再次验证</button></div>
+<div class="ticks"><span>0</span><span>2.5</span><span>6.9</span><span>8.7</span><span>14 秒</span></div></div>
+</section>
+<section class="editor"><div class="tabs"><button class="selected" id="editTab">标注作业</button><button id="refTab">规范对照</button><button data-word="导出 Word">导出 Word</button></div>
+<div id="edit"><label for="subject">主体与场景</label>
+<textarea id="subject" rows="4">&lt;Subject1&gt;：一双操作者的手，皮肤粗糙，手掌厚实，指甲剪得很短。
+&lt;Subject2&gt;：一枚银色金属硬币，一面铸有菊花浮雕。</textarea>
+<div class="row"><label for="desc">完整描述</label><span id="selection"></span></div>
+<textarea id="desc" rows="4"></textarea>
+<div class="row"><label for="note">批注与修正</label><button id="mark">＋ 错误标记</button></div>
+<textarea id="note" rows="2" placeholder="选中上方文字，点击「错误标记」添加批注"></textarea>
+<div class="row save"><span id="saved">本机草稿</span><button id="report">导出错误报告</button></div>
+</div><div id="ref" hidden><p>对照范文，检查主体编号、动作顺序和时间范围。</p><article>@@reference</article></div>
+</section></div></main>
+<footer class="wrap">豪聪宁 2.0 · 山径版 <i></i> 交互原型</footer>
+<dialog aria-labelledby="dialogTitle"><button id="close" aria-label="关闭">×</button><h2 id="dialogTitle"></h2><div id="detail"></div><button class="primary" id="next"></button></dialog>
+<div role="status" id="toast"></div>
+<script>@@js</script></body></html>
+

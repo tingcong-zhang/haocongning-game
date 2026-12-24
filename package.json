@@ -1,0 +1,14 @@
+{
+  "name": "haocongning-game",
+  "version": "2.0.0",
+  "private": true,
+  "description": "豪聪宁小游戏 · 离线视频标注训练与批注工具",
+  "license": "MIT",
+  "scripts": {
+    "build": "python base/build.py && node work/full.cjs",
+    "test": "node work/verify.cjs && node work/extra.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

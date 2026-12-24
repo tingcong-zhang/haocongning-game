@@ -1,0 +1,43 @@
+/* 山径主题仅更换外观，沿用原始交互与操作入口 */
+:root{--blue:#2056df;--ink:#102956;--paper:#f0f6ff;--line:#d6e5f6}
+body{background:linear-gradient(153deg,#e9f4ff,#f6faff 65%,#e8f2ff) fixed}
+body[data-view=home]>header{display:none}
+body:not([data-view=home]) #trail-home{display:none}
+#trail-home{display:block;background:#fff;min-height:100dvh}
+body>header{background:linear-gradient(100deg,#f8fcff 5%,#e4f2ff 62%,#cbe5ff);border-color:#d6e6f8}
+body[data-view] .bar{gap:clamp(9px,1.65vw,32px)}
+.bar h1:before{display:none}
+.bar h1{letter-spacing:0;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.bar h1 svg{width:36px;height:34px}
+.bar h1 small.version{color:#375da4;font-size:12px;align-self:start;margin-left:0}
+#tabs button{border:0;position:relative;padding-top:0}
+#tabs button.on{color:var(--blue)}
+#tabs button.on:after{content:"";position:absolute;left:25%;right:25%;height:4px;background:var(--blue);bottom:3px;border-radius:6px}
+#outline-actions #admin-entry,#outline-actions #export-outline,#case-shelf select,#choose,#choose button,#workbook #export-word,#stamp,#studio-tools .m-primary,#master .m-button,#video-timer button,#arena .plain-action,#master .master-switch,#master .master-switch button{border-radius:24px}
+#outline-actions #admin-entry{background:white;border-color:#bcd9f9}
+#master .master-switch{background:#d9eaff}
+#master .master-switch button[aria-pressed=true]{background:white;color:#194dcc}
+#master .mb-board>.m-panel,#published .m-panel,#outline-left,#lesson,#workbook,.practice-stage,#directory,#content,#cases .view{border-radius:20px;border-color:#d8e6f6;box-shadow:0 6px 20px #0c3b8106}
+#master .m-head,.practice-head,#directory>.hrow,#published .m-head{background:linear-gradient(105deg,#f7fbff,#fff);color:#10295b}
+#video-timer .vt-play,#play{color:#17336b;background:#dafa4a;border-color:#dafa4a;border-radius:30px}
+#video-timer .vt-play:hover,#play:hover{color:#0b204c;background:#eafa80}
+#stage,.study-screen,#video-drop{background:#0b1f45}
+#mv-dock #video-drop{border-radius:0 0 16px 16px}
+#mv-dock #video-timer{padding:0 10px 6px}
+#video-empty,.drop-video{background:radial-gradient(ellipse at 52% 120%,#25579a,#0d2450 79%);color:white}
+#arena .split:after{content:"";position:absolute;left:5px;top:46%;height:44px;width:4px;border-radius:6px;background:#adc6e6}
+#arena .split:hover:after{background:var(--blue)}
+#arena.side-collapsed #outline-left{border-radius:13px}
+#master .mb-actions button{border-radius:30px}
+#master .mb-board .m-head{border-bottom-color:#e0ebf6}
+#master .mb-corner{transform:translate(-3px,-3px)}
+@media(max-width:1170px){.bar h1 svg{width:27px}.bar h1 .version{display:none}}
+@media(max-width:810px){.bar h1 svg{width:24px;height:24px}body[data-view] .bar{gap:3px 10px}.bar h1{font-size:17px}}
+@media(max-width:610px){#tabs{justify-content:space-evenly;gap:4px}#tabs button{padding-inline:2px;font-size:14px}}
+@media(max-width:690px){#arena .split{display:none}#arena #outline{width:100%}}
+#workbook .type-box{border-radius:14px;background:#f7faff;border-color:#dfebf9}
+#workbook .type-box:focus-within{border-color:#639afa;background:white}
+#workbook .assignment h3{border-radius:11px}
+body>header:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 72'%3E%3Cpath fill='%23ffffff' opacity='.56' d='M0 72l65-26 31 10 44-28 21 13 31-8 46 25 80-31 95 45Z'/%3E%3Cpath fill='%23bbdcff' d='M30 72l109-28 17 5 27-19 18 4 19-18 10 7 7 1 28 20 14-5 67 33Z'/%3E%3Cpath fill='%23fff' d='M177 44l25-11 18-17 11 8 7 1 11 12-22-9-7 4-3-9-10 12Z'/%3E%3Cpath fill='%239ac6fb' d='M220 16l15 22-12-3 19 17-29 20h133l-67-33-14 5-28-20-7-1Z'/%3E%3Cpath fill='%2381b7f1' opacity='.65' d='M129 72Q203 47 276 58T460 72Z'/%3E%3C/svg%3E") no-repeat 73% bottom / auto 100%;opacity:.66}
+@media(max-width:1100px){body>header:before{opacity:.3}}
+

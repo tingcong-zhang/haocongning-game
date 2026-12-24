@@ -1,0 +1,12 @@
+/base/dist/
+/outputs/
+/node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+/work/*.docx
+/work/*.mp4
+/work/*.png
+.DS_Store
+Thumbs.db

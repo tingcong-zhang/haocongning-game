@@ -1,0 +1,52 @@
+.intro h1{letter-spacing:.005em;-webkit-text-stroke:.012em}
+@media(max-width:1140px){
+.wrap{width:88%}.working .wrap{width:94%}.desk{grid-template-columns:1.04fr 1fr;gap:16px}
+.transport{gap:9px}.intro h1{letter-spacing:0}
+}
+@media(max-width:940px){
+.wrap,.working .wrap{width:92%}.profile{font-size:0;gap:0}.profile span{font-size:14px}
+.tools{gap:12px}.brand{font-size:21px;gap:4px}.brand .icon{width:37px}nav button{font-size:14px}nav{gap:20px}
+.hero{height:445px}.intro{padding-top:106px}.intro h1{font-size:42px}.intro p{font-size:14px}
+.resume .primary{padding:13px 22px;font-size:16px}.resume{gap:14px}.lesson{font-size:14px}
+.desk{grid-template-columns:1fr}.player,.editor{border-radius:28px}.worktop{margin-top:12px}.history{gap:3%}
+}
+@media(max-width:740px){
+.bar,.working .bar{height:100px;flex-wrap:wrap;align-content:center;row-gap:6px}
+nav{order:3;width:100%;justify-content:space-between;gap:0}
+nav button{padding:6px 0}.current:after{height:3px;bottom:-1px}
+.tools{gap:18px}.profile span{width:32px;line-height:32px}
+.hero{height:447px;overflow:hidden}.intro{padding-top:132px}.intro h1{font-size:37px;margin:11px 0 16px}
+.scenery{height:86%;top:auto;bottom:0;mask-image:linear-gradient(transparent,#000 14%)}
+.hero{background:linear-gradient(#e6f4ff,#cce7ff 45%,#eaf6ff 85%)}
+.intro p{max-width:270px;line-height:1.7}.resume{margin-top:18px}.lesson{font-size:13px}
+.kicker{font-size:13px}.kicker .icon{width:20px}
+.route{margin:20px 0 30px}.route strong{font-size:16px}.route small{font-size:12px}.history{flex-direction:column;gap:20px}.route>svg{display:none}
+.worktop{margin:16px 0;flex-wrap:wrap;gap:10px}.actions{font-size:14px;gap:14px}.actions button.primary{padding:10px 18px}
+}
+@media(max-width:665px){
+.wrap,.working .wrap{width:89%}
+.hero{height:calc(315px + 72vw)}
+.scenery{height:auto;aspect-ratio:1440/560;width:181%;left:-70%;mask-image:linear-gradient(transparent,#000 26%)}
+.intro{padding-top:124px}.intro h1{font-size:clamp(34px,9vw,44px);margin:11px 0 14px;line-height:1.2}
+.intro p{max-width:none;font-size:13px}.resume{gap:16px}
+.resume .primary{padding:13px 20px;font-size:15px;gap:8px}.resume .primary .icon{width:16px}
+.lesson small{font-size:11px}
+.path{margin-top:0}h2{font-size:20px}.progress{font-size:12px;gap:8px}.progress span{width:60px;height:6px}.progress b{font-size:16px}
+.route{grid-template-columns:repeat(2,1fr);gap:24px 0;margin:22px 0 35px}
+.route button:nth-of-type(odd){margin-top:0}.route button:nth-of-type(even){margin-top:14px}
+.node{width:85px;height:72px}.node>.icon{height:66px;width:76px}.node em{width:21px;height:21px}
+.route:before,.route:after{content:"";position:absolute;left:40%;width:20%;top:13%;border-top:2px dashed #a4c0ec;transform:rotate(6deg);z-index:-1}
+.route:after{top:66%}
+.recent{padding-top:18px}.history button{gap:12px;font-size:14px}.history small{font-size:12px}
+.worktop h1{font-size:23px}.worktop span,.worktop>div>button[data-screen]{font-size:12px}.actions{width:100%}.working .wrap{width:92%}.working .bar{width:89%}
+.player,.editor{border-radius:23px}video{height:clamp(240px,36vh,345px)}
+.transport{font-size:11px;gap:7px;padding:10px 4%}#playBtn{width:30px;height:30px}
+.timeline{padding:4px 4% 20px}.timeline h2{font-size:15px}.timeline .row button,.ticks,.segments button{font-size:12px}
+.segments{margin-top:8px}.segments button{height:36px}.editor{padding:17px 14px}.tabs{gap:14px}.tabs button,label{font-size:15px}.tabs button:last-child,#edit .row span{font-size:12px}
+textarea{font-size:14px}.worktop{margin-top:10px}
+}
+@media(max-width:365px){
+nav button{font-size:13px}.resume{gap:10px}.intro p{font-size:12px}.resume .primary{padding:12px 16px}.lesson{font-size:12px}.lesson small{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+

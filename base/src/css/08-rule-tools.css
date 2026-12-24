@@ -1,0 +1,97 @@
+/* ── 书写架构收起 ── */
+#outline.collapsed #outline-map,
+#outline.collapsed #add-group {
+  display: none;
+}
+#outline.collapsed #lesson {
+  display: none;
+}
+
+/* ── 全局错误点 ── */
+#global-errors {
+  font-size: 12px;
+  color: #7c93a6;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-left: auto;
+  margin-right: 6px;
+  border: 1px solid transparent;
+}
+#global-errors:hover {
+  background: #eef5fd;
+  color: #145dae;
+  border-color: #cfe2f6;
+}
+#global-dialog .gd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+#global-dialog .gd-head h2 {
+  font-size: 19px;
+  margin: 0;
+}
+#global-dialog .gd-head button {
+  font-size: 20px;
+  line-height: 1;
+  padding: 2px 7px;
+}
+#global-dialog .gd-tip {
+  font-size: 13px;
+  color: #5a7188;
+  margin: 0 0 10px;
+}
+#global-dialog .gd-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+#global-dialog .gd-row textarea {
+  flex: 1;
+  min-height: 46px;
+  resize: vertical;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid #dbe5ef;
+  border-radius: 8px;
+  font-family: inherit;
+}
+#global-dialog .gd-del {
+  color: #b4433a;
+  font-size: 12px;
+  padding: 6px 7px;
+  border: 1px solid #efd4d1;
+  border-radius: 7px;
+  background: white;
+}
+#global-dialog footer {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+#global-dialog footer .primary {
+  background: #1c5fa8;
+  color: white;
+  border-color: #1c5fa8;
+}
+
+/* ── 记忆错误点 ── */
+.mem-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #31506b;
+  margin-top: 2px;
+}
+.mem-box input {
+  width: 16px;
+  height: 16px;
+}
+.mem-box small {
+  color: #8299ad;
+  font-size: 12px;
+}

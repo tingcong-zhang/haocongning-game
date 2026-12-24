@@ -1,0 +1,56 @@
+const {chromium}=require('playwright'),assert=require('assert/strict'),{pathToFileURL}=require('url')
+const file=pathToFileURL('outputs/haocongning-game.html').href
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome',headless:true})
+const p=await browser.newPage({viewport:{width:1440,height:940}})
+p.setDefaultTimeout(3500)
+const errors=[];p.on('pageerror',err=>errors.push(err.message))
+const click=s=>p.locator(s).first().click(),box=s=>p.locator(s).first().boundingBox(),shot=async name=>p.screenshot({path:'outputs/'+name+'.png',fullPage:true})
+try{
+await p.goto(file)
+await shot('山径功能版-首页')
+const old=new URL(file).pathname
+const text='中小学物理科普实拍短片，画面清晰，氛围轻松。'
+const key='haocongning-homework:'+old
+await p.evaluate(({key,text})=>{
+const sections=['# Style and Tone','# Subject and Scene','# Overlays','# Summary','# Complete Description'].map((title,i)=>({title,marks:[],text:[text,'<Subject1>：操作者的双手。\n<Subject2>：一枚银色金属硬币。','','','0.0-2.5秒，操作者将硬币从两枚钉子之间穿过。'][i]}))
+localStorage.setItem(key,JSON.stringify({sections,base:'硬币实验',notes:{}}))
+},{key,text})
+await p.reload()
+assert((await p.innerText('#trail-home .progress b')).includes('3 / 5'))
+await click('#trail-home .resume .primary')
+assert.equal(await p.locator('#workbook textarea').first().inputValue(),text)
+await p.locator('#workbook textarea').first().fill(text+'镜头固定。')
+assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k)).sections[0].text,key),text+'镜头固定。')
+await p.setInputFiles('#video-input','work/sample.mp4')
+await p.waitForFunction(()=>document.querySelector('#practice-video').readyState>=2)
+await click('#tabs [data-go=master]')
+await p.evaluate(()=>document.getElementById('practice-video').currentTime=3.2)
+await p.waitForFunction(()=>!document.getElementById('practice-video').seeking)
+const rect=await box('#a-copy .hw-text')
+await p.mouse.move(rect.x+2,rect.y+14);await p.mouse.down();await p.mouse.move(rect.x+160,rect.y+14,{steps:8});await p.mouse.up()
+await click('#custom-review');await p.fill('#review-dialog textarea','补充实验类型，说明是金属热胀冷缩演示。');await click('#review-dialog .primary')
+const d=p.waitForEvent('download');await click('#hw-export');await (await d).saveAs('work/硬币实验-点评稿.docx')
+const choose=p.waitForEvent('filechooser');await click('#import-b');await (await choose).setFiles('work/硬币实验-点评稿.docx')
+await p.locator('#feedback-notes .selected-note,#feedback-notes [data-r]').first().waitFor()
+await shot('山径功能版-大师的看板')
+const move=async(from,to,frac)=>{
+const a=await box(from),b=await box(to)
+await p.mouse.move(a.x+a.width*.5,a.y+a.height*.5);await p.mouse.down();await p.mouse.move(b.x+b.width*frac,b.y+b.height*.5,{steps:15});await p.mouse.up()
+}
+await click('.mb-add');await p.fill('.mb-dialog input','复盘清单');await click('.mb-dialog .primary')
+await p.fill('.mb-note','核对主体编号与原文是否一致。\n\n对照 2.5 秒和 6.9 秒处的画面，检查加热和冷却的分段。')
+await move('#feedback .mb-note >> xpath=../div/span','#feedback [data-panel=rules]',.88)
+await p.mouse.move(1000,10)
+await p.locator('.mb-note').blur()
+const note=await box('#feedback .mb-note')
+assert(note.x>900)
+await shot('山径功能版-添加板块')
+await click('.mb-actions button:last-child');await click('.mb-reset');assert((await p.inputValue('.mb-note')).includes('核对'))
+await click('#analysis-tab')
+await click('#feedback-tab')
+assert((await p.inputValue('.mb-note')).includes('核对'))
+assert.deepEqual(errors,[])
+console.log('local draft restore and update, edge docking, reset retaining notes OK')
+}finally{await browser.close()}
+})()
